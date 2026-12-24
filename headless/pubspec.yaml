@@ -11,7 +11,7 @@ environment:
 # window plugins Uplink Relay's window uses are not here, so no native library of theirs is built for a server.
 dependencies:
   ghost_messaging:
-    path: ../uplink/apps/uplink
+    path: ../uplink
   ghost_relay:
     path: ../uplink/services/relay
   uplink_crypto:
