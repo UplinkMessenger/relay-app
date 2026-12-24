@@ -9,6 +9,7 @@ This is not the relay's own server, which is [UplinkMessenger/relay](https://git
 ```
 git clone https://github.com/UplinkMessenger/relay-app.git && cd relay-app
 git submodule update --init uplink      # Uplink, at the commit this is built from; not --recursive
+make -C uplink parts                    # the packages it pins from their own repositories
 flutter pub get
 flutter run -d macos
 flutter test
@@ -69,7 +70,7 @@ Settings › Host Relay draws, and the window lists those (`notedCircles`).
 
 ## Moving it from Uplink
 
-Settings › Host Relay › Uplink Relay in Uplink on a Mac (lib/ui/uplink_relay_section.dart): Download Uplink Relay
+Settings › Host Relay › Uplink Relay in Uplink on a Mac (lib/ui/network/uplink_relay_section.dart): Download Uplink Relay
 where it isn't in Applications; Run it in Uplink Relay where it is (Uplink sets `home.json`, hands over and stops,
 then opens Uplink Relay, which takes it); and Run it in Uplink instead while Uplink Relay has it.
 

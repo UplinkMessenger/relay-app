@@ -10,7 +10,7 @@ import 'package:uplink_relay/shell/relay_shell.dart';
 
 /// Uplink Relay's shell (lib/shell): its relay run here or in Uplink as the person chooses, paused and
 /// resumed, its choices kept in its own folder, and one copy at a time. The handover itself is
-/// test/relay_handover_test.dart's, in the app.
+/// test/relay_host/relay_handover_test.dart's, in the app.
 
 class _Autostart implements Autostart {
   bool on = false;

@@ -36,6 +36,7 @@ jobs:
         run: |
           git -C uplink fetch --depth 1 origin main
           git -C uplink checkout --quiet FETCH_HEAD
+          git -C uplink submodule update --init --depth 1 -- native packages services
           git -C uplink log -1 --format='%h %s' >> "$GITHUB_STEP_SUMMARY"
 
       - run: bash uplink/tool/ci/ubuntu-packages.sh pkg-config libgtk-3-dev libx11-dev libxi-dev
@@ -69,6 +70,7 @@ jobs:
         run: |
           git -C uplink fetch --depth 1 origin main
           git -C uplink checkout --quiet FETCH_HEAD
+          git -C uplink submodule update --init --depth 1 -- native packages services
           git -C uplink log -1 --format='%h %s' >> "$GITHUB_STEP_SUMMARY"
 
       # Flutter's own Dart, and `dart build cli`: some of the packages have build hooks and ask for a newer Dart.
