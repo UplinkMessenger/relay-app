@@ -15,6 +15,7 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    - uplink/**
     # The headless relay is a package of its own (its own pubspec and package:test), analyzed by itself in CI.
     - headless/**
 

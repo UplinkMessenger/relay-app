@@ -1,5 +1,5 @@
 name: uplink_relay
-description: "Uplink Relay: a circle relay with a window of its own (docs/CIRCLE_RELAYS.md, section 7)."
+description: "Uplink Relay: a circle relay with a window of its own (uplink/docs/CIRCLE_RELAYS.md, section 7)."
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -11,13 +11,13 @@ dependencies:
     sdk: flutter
   # The app itself, for the relay it hosts (lib/relay_host) and, once stage 1 is in, its Host Relay wizard and
   # dashboard: the same code, not a copy. It brings the app's plugins and assets into this build too, which a package
-  # of the relay host and its screens alone would not (see apps/relay/README.md).
+  # of the relay host and its screens alone would not (see README.md).
   ghost_messaging:
-    path: ../uplink
+    path: uplink/apps/uplink
   ghost_relay:
-    path: ../../services/relay
+    path: uplink/services/relay
   glacier:
-    path: ../../packages/glacier
+    path: uplink/packages/glacier
   # The half with no window (headless/): its choices file and one-copy lock are the window's too.
   uplink_relay_headless:
     path: headless
@@ -26,14 +26,14 @@ dependencies:
   window_manager: ^0.6.0
   launch_at_startup: ^0.5.1
 
-# As the app's own pubspec: uplink_icons names Glacier by its repository, and the app's submodule is the one used.
+# As the app's own pubspec: uplink_icons names Glacier by its repository, and Uplink's own copy is the one used.
 dependency_overrides:
   uplink_icons:
-    path: ../../packages/uplink_icons
+    path: uplink/packages/uplink_icons
   uplink_crypto:
-    path: ../../packages/uplink_crypto
+    path: uplink/packages/uplink_crypto
   glacier:
-    path: ../../packages/glacier
+    path: uplink/packages/glacier
 
 dev_dependencies:
   flutter_test:

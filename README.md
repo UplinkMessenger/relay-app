@@ -1,19 +1,27 @@
 # Uplink Relay
 
-The relay Uplink hosts, with a window of its own, that runs without Uplink open (docs/CIRCLE_RELAYS.md, section 7). It
+The relay Uplink hosts, with a window of its own, that runs without Uplink open ([docs/CIRCLE_RELAYS.md](https://github.com/UplinkMessenger/Uplink/blob/main/docs/CIRCLE_RELAYS.md), section 7). It
 lives in the menu bar on the Mac and the tray on Windows and Linux, keeps running with its window closed, and starts
 with the computer where the person chooses.
 
+This is not the relay's own server, which is [UplinkMessenger/relay](https://github.com/UplinkMessenger/relay).
+
 ```
-cd apps/relay
+git clone https://github.com/UplinkMessenger/relay-app.git && cd relay-app
+git submodule update --init uplink      # Uplink, at the commit this is built from; not --recursive
+flutter pub get
 flutter run -d macos
 flutter test
 ```
 
+`uplink/` is [Uplink's repository](https://github.com/UplinkMessenger/Uplink), a submodule at one commit. To move to a
+newer one: `git -C uplink fetch origin main && git -C uplink checkout origin/main`, `flutter pub get` here and
+`dart pub get` in `headless/`, the tests, then commit `uplink` and both lockfiles. Every night `uplink-latest.yml` tries this
+app on Uplink's newest main, and says when a change there would break it.
+
 ## Where it sits
 
-`apps/relay/` is a Flutter app of its own, with its own pubspec, depending on the app (`ghost_messaging`) and the relay
-(`relay/`) by path. It runs the same `RelayHost` Uplink does (lib/relay_host/relay_host_io.dart), and shows the same
+A Flutter app of its own, depending on the app (`ghost_messaging`) and the relay (`uplink/services/relay`) by path. It runs the same `RelayHost` Uplink does (lib/relay_host/relay_host_io.dart), and shows the same
 Host Relay wizard and dashboard, from the same code rather than a copy.
 
 The cost: depending on the whole app brings the app's plugins (WebRTC, media_kit and the rest) and its 34 MB of assets
@@ -67,9 +75,9 @@ then opens Uplink Relay, which takes it); and Run it in Uplink instead while Upl
 
 ## Building it for people
 
-`node tool/release/release-relay-apps.mjs` builds the Mac's disk image (signed, notarised and stapled) and the server program
+`node tool/release.mjs` builds the Mac's disk image (signed, notarised and stapled) and the server program
 for a Mac and for Linux x64 and arm64 into build/relay-apps/; `--publish` puts them beside the app's downloads on the
-box, served at satellite.im/uplink-relay-mac.dmg and so on once `node tool/release/deploy-site.mjs --caddy` has named them.
+box, served at satellite.im/uplink-relay-mac.dmg and so on once Uplink's `tool/release/deploy-site.mjs --caddy` has named them.
 The site offers them from its header and satellite.im/docs/host-relay/.
 
 ## Windows and Linux
@@ -85,15 +93,15 @@ The Dart is the same; what they still need is building and trying on each:
 - Both: the app's own folder on Linux is under `~/Library/Application Support` as Uplink's is
   (DeskStore.defaultDir); Uplink Relay follows it so the relay's folder is the same.
 
-## Headless, on a server (docs/CIRCLE_RELAYS.md, section 9)
+## Headless, on a server (uplink/docs/CIRCLE_RELAYS.md, section 9)
 
 For a computer with no screen, Linux or a Mac, behind CGNAT or not: the same relay, key, folder and `limits.json`,
 without the window. Flutter can't run without a display on Linux, so this is a plain Dart program of its own,
-`apps/relay/headless` (package `uplink_relay_headless`), which the window app also uses for its choices
+`headless/` (package `uplink_relay_headless`), which the window app also uses for its choices
 (`prefs.dart`) and its one copy (`one_copy.dart`). It doesn't build the tray's plugins.
 
 ```
-cd apps/relay/headless
+cd headless
 dart test
 dart build cli -t bin/uplink_relay.dart -o build/cli
 build/cli/bundle/bin/uplink_relay help
