@@ -2,7 +2,7 @@
 /**
  * Uplink Relay as people download it from the site (Matt, 2026-12-06: "offer the download for the relay on the main
  * header on the website", then "deploy the latest version of the relay to the site ... make it available to run from in
- * the app via the Relay section in the settings"): the circle relay of uplink/docs/CIRCLE_RELAYS.md, which keeps running with
+ * the app via the Relay section in the settings"): the circle relay of uplink/docs/network/circle-relays.md, which keeps running with
  * Uplink closed.
  *
  *   node tool/release.mjs [--no-notarize] [--publish]

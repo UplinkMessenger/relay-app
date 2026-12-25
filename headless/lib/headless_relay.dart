@@ -20,7 +20,7 @@ import 'package:ghost_relay/ws_door.dart' show WireBudget;
 
 import 'prefs.dart';
 
-/// The relay with a window of its own, without the window (docs/CIRCLE_RELAYS.md, section 9, "A home server"): for a
+/// The relay with a window of its own, without the window (docs/network/circle-relays.md, section 9, "A home server"): for a
 /// server with no screen, Linux or a Mac, run as a service (bin/uplink_relay.dart).
 ///
 /// - **The same relay** Uplink and Uplink Relay host: the same hub, the same key and folder (`relay/` in Uplink's folder,

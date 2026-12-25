@@ -1,6 +1,6 @@
 # Uplink Relay
 
-The relay Uplink hosts, with a window of its own, that runs without Uplink open ([docs/CIRCLE_RELAYS.md](https://github.com/UplinkMessenger/Uplink/blob/main/docs/CIRCLE_RELAYS.md), section 7). It
+The relay Uplink hosts, with a window of its own, that runs without Uplink open ([docs/network/circle-relays.md](https://github.com/UplinkMessenger/Uplink/blob/main/docs/network/circle-relays.md), section 7). It
 lives in the menu bar on the Mac and the tray on Windows and Linux, keeps running with its window closed, and starts
 with the computer where the person chooses.
 
@@ -94,7 +94,7 @@ The Dart is the same; what they still need is building and trying on each:
 - Both: the app's own folder on Linux is under `~/Library/Application Support` as Uplink's is
   (DeskStore.defaultDir); Uplink Relay follows it so the relay's folder is the same.
 
-## Headless, on a server (uplink/docs/CIRCLE_RELAYS.md, section 9)
+## Headless, on a server (uplink/docs/network/circle-relays.md, section 9)
 
 For a computer with no screen, Linux or a Mac, behind CGNAT or not: the same relay, key, folder and `limits.json`,
 without the window. Flutter can't run without a display on Linux, so this is a plain Dart program of its own,

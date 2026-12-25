@@ -34,7 +34,7 @@ abstract class Autostart {
   Future<void> set(bool on);
 }
 
-/// Uplink Relay's relay (docs/CIRCLE_RELAYS.md, section 7): the relay Uplink hosts (lib/relay_host/relay_host_io.dart),
+/// Uplink Relay's relay (docs/network/circle-relays.md, section 7): the relay Uplink hosts (lib/relay_host/relay_host_io.dart),
 /// with the same key and folder, run here while the person has it here, handed between the two by
 /// lib/relay_host/handover.dart. What the window and the menu bar read and do.
 ///

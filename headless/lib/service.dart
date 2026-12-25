@@ -1,6 +1,6 @@
 import 'dart:io';
 
-/// Uplink Relay as a service (docs/CIRCLE_RELAYS.md, section 9): a systemd unit on Linux, a launchd job on the Mac, each
+/// Uplink Relay as a service (docs/network/circle-relays.md, section 9): a systemd unit on Linux, a launchd job on the Mac, each
 /// starting `uplink-relay run` with the computer and again if it stops. Per user by default (systemd's user manager,
 /// with lingering so it runs with nobody signed in; a LaunchAgent), or for the whole computer ([system]: a system unit
 /// or a LaunchDaemon run as [user]).
@@ -29,7 +29,7 @@ class RelayService {
   String get text => mac ? launchd() : systemd();
 
   String systemd() => '''
-# Uplink Relay (docs/CIRCLE_RELAYS.md, section 9): a circle relay with no screen. It opens no port: it dials out to
+# Uplink Relay (docs/network/circle-relays.md, section 9): a circle relay with no screen. It opens no port: it dials out to
 # Uplink's relays and serves everything over that link, so it works behind CGNAT. Written by `uplink-relay install`.
 [Unit]
 Description=Uplink Relay
@@ -52,7 +52,7 @@ WantedBy=${system ? 'multi-user.target' : 'default.target'}
     return '''
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Uplink Relay (docs/CIRCLE_RELAYS.md, section 9): a circle relay with no screen. It opens no port: it dials out to
+<!-- Uplink Relay (docs/network/circle-relays.md, section 9): a circle relay with no screen. It opens no port: it dials out to
      Uplink's relays and serves everything over that link. Written by `uplink-relay install`. -->
 <plist version="1.0">
 <dict>

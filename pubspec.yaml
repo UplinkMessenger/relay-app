@@ -1,5 +1,5 @@
 name: uplink_relay
-description: "Uplink Relay: a circle relay with a window of its own (uplink/docs/CIRCLE_RELAYS.md, section 7)."
+description: "Uplink Relay: a circle relay with a window of its own (uplink/docs/network/circle-relays.md, section 7)."
 publish_to: 'none'
 version: 0.1.0+1
 

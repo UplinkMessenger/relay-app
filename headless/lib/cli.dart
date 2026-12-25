@@ -12,7 +12,7 @@ import 'prefs.dart';
 import 'private_file.dart';
 import 'service.dart';
 
-/// `uplink-relay`: Uplink Relay with no window (docs/CIRCLE_RELAYS.md, section 9), for a server with no screen.
+/// `uplink-relay`: Uplink Relay with no window (docs/network/circle-relays.md, section 9), for a server with no screen.
 const usage = '''
 Uplink Relay, headless: a circle relay for a computer with no screen.
 

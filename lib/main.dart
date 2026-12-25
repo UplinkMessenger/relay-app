@@ -17,7 +17,7 @@ import 'shell/relay_shell.dart';
 import 'shell/tray.dart';
 import 'ui/relay_window.dart';
 
-/// Uplink Relay (docs/CIRCLE_RELAYS.md, section 7): the relay Uplink hosts, with a window of its own, that runs without
+/// Uplink Relay (docs/network/circle-relays.md, section 7): the relay Uplink hosts, with a window of its own, that runs without
 /// Uplink open. It lives in the menu bar (the Mac) or the tray (Windows, Linux), keeps running with its window closed,
 /// and starts with the computer where the person chooses. Its relay is Uplink's, the same key and folder, handed between
 /// the two (lib/relay_host/handover.dart) so only one runs it at a time.

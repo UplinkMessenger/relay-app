@@ -14,7 +14,7 @@ import 'package:uplink_relay_headless/prefs.dart';
 import 'package:uplink_relay_headless/private_file.dart';
 import 'package:uplink_relay_headless/service.dart';
 
-/// Uplink Relay with no window (docs/CIRCLE_RELAYS.md, section 9): the relay run as a service on a server, paired with a
+/// Uplink Relay with no window (docs/network/circle-relays.md, section 9): the relay run as a service on a server, paired with a
 /// device by a code, and managed by that device's signed requests over the link, answered with the dashboard's stats and
 /// signed by the relay. Nothing here listens; the official relay is never dialled.
 
